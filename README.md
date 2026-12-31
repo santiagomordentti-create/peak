@@ -32,7 +32,7 @@ Los números están en un solo objeto, `CONTACTOS`, al principio de [`ciudad.js`
 
 ```js
 tandil: { nombre: 'Tandil', numero: '5491126320965', sub: 'Entrega o retiro en Tandil' },
-caba:   { nombre: 'CABA / Bs As', numero: '5492494574546', sub: 'Entrega o retiro en Capital y alrededores' },
+caba:   { nombre: 'CABA', numero: '5492494574546', sub: 'Entrega o retiro en CABA y alrededores' },
 ```
 
 - Cada vez que alguien toca un botón de WhatsApp se abre el selector "¿Desde dónde pedís?". Al elegir, se abre WhatsApp con el número de esa ciudad y el mensaje de ese botón.

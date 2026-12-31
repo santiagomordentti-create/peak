@@ -16,7 +16,7 @@
   // ── Configuración: único lugar con los números de WhatsApp ──
   var CONTACTOS = {
     tandil: { nombre: 'Tandil', numero: '5491126320965', sub: 'Entrega o retiro en Tandil' },
-    caba: { nombre: 'CABA / Bs As', numero: '5492494574546', sub: 'Entrega o retiro en Capital y alrededores' },
+    caba: { nombre: 'CABA', numero: '5492494574546', sub: 'Entrega o retiro en CABA y alrededores' },
   };
   var CLAVE = 'peak_ciudad';
   var PLACEHOLDER = /Entrega o retiro en: ___ 📍/g;
@@ -53,8 +53,8 @@
       '<div class="pk-city__dialog" role="dialog" aria-modal="true" aria-labelledby="ciudad-title" aria-describedby="ciudad-desc">' +
         '<div class="pk-city__handle" aria-hidden="true"></div>' +
         '<div class="pk-city__head">' +
-          '<h2 id="ciudad-title" class="pk-city__title">¿DESDE DÓNDE PEDÍS?</h2>' +
-          '<p id="ciudad-desc" class="pk-city__desc">Te conectamos con el Peak de tu ciudad.</p>' +
+          '<h2 id="ciudad-title" class="pk-city__title">¿Desde dónde pedís?</h2>' +
+          '<p id="ciudad-desc" class="pk-city__desc">Se abre WhatsApp con el PEAK de esa ciudad y tu mensaje ya escrito.</p>' +
         '</div>' +
         '<div class="pk-city__list"></div>' +
         '<button type="button" class="pk-city__cancel" data-cerrar>Cancelar</button>' +
