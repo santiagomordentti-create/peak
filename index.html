@@ -70,6 +70,7 @@
 <!-- Selector de ciudad + única función de WhatsApp. Los números están en CONTACTOS, dentro de ciudad.js -->
 <script src="./ciudad.js"></script>
 <script src="./support.js"></script>
+<script defer src="./firma.js"></script>
 </head>
 <body>
 <x-dc>
@@ -105,6 +106,21 @@ a:hover{color:#6BFF3B}
 [data-rv]{transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms)!important}
 h1,h2,h3,.pk-balance{text-wrap:balance!important}
 .pk-hero-grad-m{display:none}
+/* Footer: datos de la marca y, abajo, la firma. El punto que cae hasta el nombre está en firma.js */
+.pk-pie{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;padding:48px 0 38px}
+.pk-pie-datos{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.pk-pie-a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:600}
+.firma{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 40px;padding:26px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid #262626}
+.firma-de{margin:0;color:#8C8C8C;font-size:15px;line-height:1.5}
+.firma-n{display:inline-block;padding:3px 0;font-size:clamp(27px,3vw,38px);font-weight:600;line-height:1.2;white-space:nowrap}
+#firma-pieza{position:relative;z-index:5;display:inline-block;width:.18em;height:.18em;margin-left:.08em;background:#6BFF3B;pointer-events:none}
+.firma-inv{margin:0;font-size:16px;line-height:1.5}
+.firma-inv a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.firma.espera .firma-n{color:#8C8C8C}
+.firma.espera:not(.viaja) #firma-pieza{opacity:0}
+.firma.espera .firma-inv:not(:focus-within){opacity:0;transform:translateX(-14px)}
+.firma-n{transition:color .5s}.firma-inv{transition:opacity .5s .15s,transform .5s .15s}
+@media (max-width:760px){.pk-pie,.firma{flex-direction:column;align-items:flex-start}.pk-pie-datos{align-items:flex-start;text-align:left}}
 /* Foto de producto: contain (envase entero) + desvanecido arriba/abajo para que el borde de la foto se funda con el fondo de la card */
 .pk-card-img{-webkit-mask-image:linear-gradient(180deg,transparent 11%,#000 23%,#000 77%,transparent 89%);mask-image:linear-gradient(180deg,transparent 11%,#000 23%,#000 77%,transparent 89%)}
 .pk-hero h1 .pk-w{margin-right:.22em}
@@ -421,7 +437,7 @@ h1,h2,h3,.pk-balance{text-wrap:balance!important}
     <img src="uploads/cta-bg.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
     <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(10,10,10,.82) 0%, rgba(10,10,10,.6) 100%)"></div>
     <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;gap:40px">
-      <h2 id="cta-title" data-reveal="scale" style="margin:0;font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 125;font-weight:800;text-transform:uppercase;font-size:clamp(26px,7.4vw,116px);line-height:0.92;letter-spacing:-0.01em;text-wrap:balance">Entrenás duro.<br>Suplementate bien<span style="color:#6BFF3B">.</span></h2>
+      <h2 id="cta-title" data-reveal="scale" style="margin:0;font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 125;font-weight:800;text-transform:uppercase;font-size:clamp(26px,7.4vw,116px);line-height:0.92;letter-spacing:-0.01em;text-wrap:balance">Entrenás duro.<br>Suplementate bien<span id="cta-punto" style="color:#6BFF3B">.</span></h2>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
         <a class="pk-btn pk-btn-lg" href="{{ waGeneral }}" data-msg="{{ msgGeneral }}" data-wa="cta" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;background:#6BFF3B;color:#0A0A0A;font-weight:700;font-size:16px;border-radius:999px;transition:box-shadow .2s ease, transform .2s ease" style-hover="color:#0A0A0A;transform:translateY(-2px);box-shadow:0 0 0 5px rgba(107,255,59,.18)">Pedir por WhatsApp</a>
         <a class="pk-btn pk-btn-lg" href="{{ igUrl }}" target="_blank" rel="noopener" aria-label="Escribinos en Instagram" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border:1.5px solid #F2F2EE;color:#F2F2EE;font-weight:700;font-size:16px;border-radius:999px;transition:border-color .2s ease, color .2s ease" style-hover="border-color:#6BFF3B;color:#6BFF3B">Escribinos en Instagram</a>
@@ -431,29 +447,28 @@ h1,h2,h3,.pk-balance{text-wrap:balance!important}
 </main>
 
 <footer ref="{{ footerRef }}" style="background:#0A0A0A;border-top:1px solid #262626">
-  <div style="max-width:1280px;margin:0 auto;padding:48px clamp(20px,5vw,48px);display:flex;flex-direction:{{ fDir }};align-items:center;justify-content:space-between;gap:{{ fGap }};text-align:{{ fText }}">
-    <a href="#top" aria-label="PEAK. — volver al inicio" style="order:0;display:flex;align-items:center;min-height:44px"><img src="logo-peak.svg" alt="PEAK." loading="lazy" style="display:block;height:28px;width:auto"></a>
-    <div style="order:1;display:{{ fcDisplay }};flex-direction:column;align-items:center;gap:6px">
-      <p class="pk-balance" style="order:{{ fCopyOrder }};margin:0;color:#8C8C8C;font-size:15px;line-height:1.5">© 2026 PEAK. — Suplementos para el que entrena duro</p>
-      <p style="order:1;margin:0;display:inline-flex;align-items:center;gap:8px;color:#F2F2EE;font-size:15px;font-weight:400">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6BFF3B" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-        Tandil y CABA
-      </p>
+  <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+    <div class="pk-pie">
+      <div>
+        <a href="#top" aria-label="PEAK. — volver al inicio" style="display:inline-flex;align-items:center;min-height:44px"><img src="logo-peak.svg" alt="PEAK." loading="lazy" style="display:block;height:clamp(40px,4.4vw,58px);width:auto"></a>
+        <p style="margin:12px 0 0;font-size:16px;line-height:1.5">Suplementos para el que entrena duro</p>
+      </div>
+      <div class="pk-pie-datos">
+        <div style="display:flex;flex-wrap:wrap;gap:0 28px">
+        <a href="https://ig.me/m/peak_suplements" target="_blank" rel="noopener" aria-label="Escribir a PEAK por Instagram" class="pk-pie-a">Instagram</a>
+        <a href="{{ waTandil }}" data-wa-directo="tandil" target="_blank" rel="noopener" aria-label="Escribir a PEAK Tandil por WhatsApp" class="pk-pie-a">WhatsApp Tandil</a>
+        <a href="{{ waCaba }}" data-wa-directo="caba" target="_blank" rel="noopener" aria-label="Escribir a PEAK CABA por WhatsApp" class="pk-pie-a">WhatsApp CABA</a>
+        </div>
+        <p style="margin:6px 0 0;max-width:56ch;color:#8C8C8C;font-size:14px;line-height:1.5">© 2026 PEAK. Tandil y CABA. Los precios pueden cambiar: te confirmamos el precio final por WhatsApp antes de cerrar el pedido.</p>
+      </div>
     </div>
-    <div style="order:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 28px">
-      <a href="https://ig.me/m/peak_suplements" target="_blank" rel="noopener" aria-label="Escribir a PEAK por Instagram" style="display:inline-flex;align-items:center;min-height:44px;color:#F2F2EE;font-size:15px;font-weight:400;background-image:linear-gradient(#6BFF3B,#6BFF3B);background-repeat:no-repeat;background-position:0 calc(100% - 10px);background-size:0% 1.5px;transition:background-size .35s cubic-bezier(.2,.7,.2,1), color .2s ease" style-hover="color:#6BFF3B;background-size:100% 1.5px">Instagram</a>
-      <a href="{{ waTandil }}" data-wa-directo="tandil" target="_blank" rel="noopener" aria-label="Escribir a PEAK Tandil por WhatsApp" style="display:inline-flex;align-items:center;min-height:44px;color:#F2F2EE;font-size:15px;font-weight:400;background-image:linear-gradient(#6BFF3B,#6BFF3B);background-repeat:no-repeat;background-position:0 calc(100% - 10px);background-size:0% 1.5px;transition:background-size .35s cubic-bezier(.2,.7,.2,1), color .2s ease" style-hover="color:#6BFF3B;background-size:100% 1.5px">WhatsApp Tandil</a>
-      <a href="{{ waCaba }}" data-wa-directo="caba" target="_blank" rel="noopener" aria-label="Escribir a PEAK CABA por WhatsApp" style="display:inline-flex;align-items:center;min-height:44px;color:#F2F2EE;font-size:15px;font-weight:400;background-image:linear-gradient(#6BFF3B,#6BFF3B);background-repeat:no-repeat;background-position:0 calc(100% - 10px);background-size:0% 1.5px;transition:background-size .35s cubic-bezier(.2,.7,.2,1), color .2s ease" style-hover="color:#6BFF3B;background-size:100% 1.5px">WhatsApp CABA</a>
+    <div class="firma" id="firma">
+      <div>
+        <p class="firma-de">Este sitio lo hizo</p>
+        <a class="firma-n" href="https://santiagomordentti.vercel.app" target="_blank" rel="noopener">Santiago Mordentti<span id="firma-pieza" aria-hidden="true"></span></a>
+      </div>
+      <p class="firma-inv">¿Querés un sitio para tu marca? <a href="https://santiagomordentti.vercel.app" target="_blank" rel="noopener">Mirá mis trabajos</a></p>
     </div>
-  </div>
-  <p style="margin:0;padding:0 20px 14px;text-align:center;color:#8C8C8C;font-size:12px">Los precios pueden cambiar: te confirmamos el precio final por WhatsApp antes de cerrar el pedido.</p>
-  <div style="border-top:1px solid #262626;background:#0F0F0F;padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
-    <span style="font-size:13px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:#8C8C8C">Diseño y desarrollo</span>
-    <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400">
-      <span aria-hidden="true" style="color:#6BFF3B">—</span>
-      <a href="https://portfolio-weld-nine-48.vercel.app/" target="_blank" rel="noopener" aria-label="Portfolio de Santiago Mordentti" style="display:inline-flex;align-items:center;min-height:44px;color:#F2F2EE;text-decoration:underline;text-decoration-color:#F2F2EE;text-underline-offset:4px;transition:color .2s ease" style-hover="color:#6BFF3B;text-decoration-color:#6BFF3B">Santiago Mordentti</a>
-      <span aria-hidden="true" style="color:#6BFF3B">—</span>
-    </span>
   </div>
 </footer>
 
@@ -691,11 +706,6 @@ class Component extends DCLogic {
           toggle: () => this.setState({ openFaq: open ? -1 : i }) };
       }),
       footerRef: this.footerRef,
-      fText: 'center',
-      fDir: s.isMobile ? 'column' : 'row',
-      fGap: s.isMobile ? '16px' : '32px',
-      fcDisplay: s.isMobile ? 'contents' : 'flex',
-      fCopyOrder: s.isMobile ? '3' : '0',
       fabOpacity: s.showFab ? '1' : '0',
       fabTransform: s.showFab ? 'translateY(0) scale(1)' : 'translateY(16px) scale(.9)',
       fabPointer: s.showFab ? 'auto' : 'none',
